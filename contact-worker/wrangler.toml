@@ -1,0 +1,10 @@
+name = "portfolio-contact"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://lowell-monis.github.io"
+GITHUB_REPO = "lowell-monis/lowell-monis.github.io"
+
+# The token is not stored here
+# Set it with "npx wrangler secret put GITHUB_TOKEN"

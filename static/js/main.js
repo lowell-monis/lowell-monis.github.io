@@ -54,6 +54,31 @@ function initParticles(color) {
   if (btn) btn.addEventListener("click", toggle);
 })();
 
+/* ── Mobile menu ─────────────────────────────────────────── */
+(function () {
+  var btn = document.getElementById("menu-btn");
+  var nav = document.getElementById("site-nav");
+  if (!btn || !nav) return;
+
+  function setOpen(open) {
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  btn.addEventListener("click", function () {
+    setOpen(!nav.classList.contains("open"));
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".site-header")) setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
+  });
+})();
+
 /* ── Wordmark scroll reveal ──────────────────────────────── */
 (function () {
   var hero     = document.getElementById("hero");
@@ -63,6 +88,60 @@ function initParticles(color) {
   new IntersectionObserver(function (entries) {
     wordmark.classList.toggle("visible", !entries[0].isIntersecting);
   }, { threshold: 0 }).observe(hero);
+})();
+
+/* ── Sliders ─────────────────────────────────────────────── */
+document.querySelectorAll(".slider").forEach(function (slider) {
+  var arrows = slider.closest("section").querySelector(".arrows");
+  var prev = arrows.querySelector(".arrow-prev");
+  var next = arrows.querySelector(".arrow-next");
+
+  function update() {
+    var end = slider.scrollWidth - slider.clientWidth;
+    arrows.hidden = end < 2;
+    prev.disabled = slider.scrollLeft < 2;
+    next.disabled = slider.scrollLeft > end - 2;
+  }
+
+  function move(direction) {
+    var cards = slider.children;
+    var step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : slider.clientWidth;
+    slider.scrollBy({ left: direction * step });
+  }
+
+  prev.addEventListener("click", function () { move(-1); });
+  next.addEventListener("click", function () { move(1); });
+  slider.addEventListener("scroll", update);
+  window.addEventListener("resize", update);
+  update();
+});
+
+/* ── Award pages ─────────────────────────────────────────── */
+(function () {
+  var PER_PAGE = 4;
+  var list = document.getElementById("award-list");
+  if (!list || list.children.length <= PER_PAGE) return;
+
+  var arrows = list.closest("section").querySelector(".arrows");
+  var prev   = arrows.querySelector(".arrow-prev");
+  var next   = arrows.querySelector(".arrow-next");
+  var total  = Math.ceil(list.children.length / PER_PAGE);
+  var page   = 0;
+
+  function show(newPage) {
+    page = newPage;
+    Array.from(list.children).forEach(function (award, i) {
+      award.hidden = Math.floor(i / PER_PAGE) !== page;
+    });
+    arrows.querySelector(".page-count").textContent = (page + 1) + " / " + total;
+    prev.disabled = page === 0;
+    next.disabled = page === total - 1;
+  }
+
+  prev.addEventListener("click", function () { show(page - 1); });
+  next.addEventListener("click", function () { show(page + 1); });
+  arrows.hidden = false;
+  show(0);
 })();
 
 /* ── Vinyl player (YouTube IFrame API) ───────────────────── */
@@ -236,58 +315,11 @@ var _didDrag = false;
   window.addEventListener("touchend",   onEnd);
 })();
 
-/* ── News pagination ─────────────────────────────────────── */
-(function () {
-  var PER_PAGE = 3;
-  var frame = document.querySelector(".news-frame");
-  if (!frame) return;
-  var list  = frame.querySelector(".news-items");
-  var items = Array.prototype.slice.call(list.querySelectorAll(".news-item"));
-  if (items.length <= PER_PAGE) return;
-
-  var page = 0;
-  var total = Math.ceil(items.length / PER_PAGE);
-
-  var bar = document.createElement("div");
-  bar.className = "news-pagination";
-
-  var prev = document.createElement("button");
-  prev.className = "news-page-btn";
-  prev.innerHTML = "&#8592;";
-  prev.setAttribute("aria-label", "Previous");
-
-  var ind = document.createElement("span");
-  ind.className = "news-page-indicator";
-
-  var next = document.createElement("button");
-  next.className = "news-page-btn";
-  next.innerHTML = "&#8594;";
-  next.setAttribute("aria-label", "Next");
-
-  bar.appendChild(prev);
-  bar.appendChild(ind);
-  bar.appendChild(next);
-  frame.appendChild(bar);
-
-  function render() {
-    var start = page * PER_PAGE;
-    items.forEach(function (el, i) {
-      el.style.display = (i >= start && i < start + PER_PAGE) ? "" : "none";
-    });
-    ind.textContent  = (page + 1) + " / " + total;
-    prev.disabled    = page === 0;
-    next.disabled    = page === total - 1;
-  }
-
-  prev.addEventListener("click", function () { if (page > 0)       { page--; render(); } });
-  next.addEventListener("click", function () { if (page < total-1) { page++; render(); } });
-  render();
-})();
-
 /* ── Contact form ────────────────────────────────────────── */
 /*
- * GitHub dispatch endpoint  → triggers Actions workflow → smtplib email
- * contact.php endpoint      → serve.py SMTP handler (local dev)
+ * form_endpoint set  → contact-worker/ relay → Actions workflow → email
+ * local preview      → serve.py handler at contact.php
+ * otherwise          → opens a pre-filled email draft
  */
 (function () {
   var form   = document.getElementById("contact-form");
@@ -300,47 +332,36 @@ var _didDrag = false;
     var name     = (form.querySelector("#cf-name")    || {}).value || "";
     var replyTo  = (form.querySelector("#cf-email")   || {}).value || "";
     var message  = (form.querySelector("#cf-message") || {}).value || "";
-    var endpoint = form.getAttribute("data-endpoint") || "contact.php";
-    var token    = form.getAttribute("data-token")    || "";
+    var endpoint = form.getAttribute("data-endpoint") || "";
 
-    if (!name || !replyTo || !message) return;
+    if (!form.reportValidity()) return;
+
+    if (!endpoint && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) endpoint = "contact.php";
+    if (!endpoint) {
+      window.location.href = "mailto:" + form.getAttribute("data-email") +
+        "?subject=" + encodeURIComponent("Portfolio contact from " + name) +
+        "&body="    + encodeURIComponent(message + "\n\n" + name + "\n" + replyTo);
+      if (status) status.textContent = "Opening your email app to send this message.";
+      return;
+    }
 
     var btn = form.querySelector("button[type=submit]");
     if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
     if (status) status.textContent = "";
 
-    var isDispatch = endpoint.indexOf("api.github.com") !== -1 && token;
-
-    var request = isDispatch
-      ? fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Authorization": "Bearer " + token,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            event_type: "contact-form-submission",
-            client_payload: { name: name, email: replyTo, message: message }
-          })
-        }).then(function (r) {
-          if (r.status === 204) return { success: true };
-          return r.json().catch(function () { return { success: false }; });
-        })
-      : fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
-          body: new URLSearchParams({ name: name, email: replyTo, message: message })
-        }).then(function (r) {
-          return r.text().then(function (t) {
-            try { return JSON.parse(t); } catch (_) { return { success: true }; }
-          });
-        });
+    var request = fetch(endpoint, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new URLSearchParams({ name: name, email: replyTo, message: message })
+    }).then(function (r) {
+      return r.json().then(function (data) {
+        if (!r.ok || !data.success) throw new Error(data.error || "Request failed");
+        return data;
+      });
+    });
 
     request
       .then(function (data) {
-        if (data.error) throw new Error(data.error);
-        if (data.success === false) throw new Error("Request failed");
         form.reset();
         if (btn) { btn.disabled = false; btn.textContent = "Send Message"; }
         if (status) {

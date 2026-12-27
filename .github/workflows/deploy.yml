@@ -31,8 +31,6 @@ jobs:
         run: pip install jinja2 markdown pyyaml
 
       - name: Build site
-        env:
-          DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
         run: python build.py
 
       - uses: actions/configure-pages@v5

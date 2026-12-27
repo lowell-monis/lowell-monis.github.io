@@ -21,7 +21,4 @@ jobs:
           SMTP_HOST:       ${{ secrets.SMTP_HOST }}
           SMTP_PORT:       ${{ secrets.SMTP_PORT }}
           TO_EMAIL:        ${{ secrets.TO_EMAIL }}
-          SENDER_NAME:     ${{ github.event.client_payload.name }}
-          SENDER_EMAIL:    ${{ github.event.client_payload.email }}
-          SENDER_MESSAGE:  ${{ github.event.client_payload.message }}
         run: python send_contact_email.py

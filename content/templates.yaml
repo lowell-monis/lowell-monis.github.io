@@ -1,0 +1,10 @@
+# Repositories other people can copy
+# The site shows them in this order
+
+- title: "Portfolio site"
+  meta: "Python / YAML / GitHub Pages"
+  text: "Fill in your details as plain text files, and the site is built and published for you. It has light and dark themes."
+  credit: "Based on the Data Science Portfolio Template by devinsilvia"
+  credit_url: "https://github.com/devinsilvia/professional_portfolio_template"
+  use_url: "https://github.com/lowell-monis/portfolio-template/generate"
+  repo_url: "https://github.com/lowell-monis/portfolio-template"

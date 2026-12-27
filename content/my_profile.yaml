@@ -5,7 +5,7 @@
 name: "Lowell Monis"
 role: "Data Engineer · Data Scientist · Policy Researcher"
 headline: "Writing narratives and deriving change through complete and accessible data solutions."
-current_role: "Incoming Data Engineering Intern · Tesla, Inc."
+current_role: "Undergraduate Researcher at Michigan State · Director of SpartaHack"
 tagline: "Open to 2027 new graduate roles in data science, data engineering, and machine learning."
 headshot: "img/headshot.jpg"
 about_photos:
@@ -15,120 +15,102 @@ about_photos:
   - "img/panel.jpg"
 
 about: |
-  I am a data scientist and engineer trained at Michigan State University with a passion for
-  leveraging statistical learning to address complex public policy and public health challenges.
-  My experience ranges from engineering ETL pipelines for Medicaid claims at Delta Dental
-  to developing Bayesian hierarchical models in epidemiology. I have a proven track record of
-  building end-to-end machine learning solutions leveraging Python and R while maintaining
-  clean systems for package management and data extraction via Git, SQL, and NoSQL tools,
-  and I am particularly seeking roles where I can apply my background in data engineering
-  and predictive modeling to drive actionable business insights and social impact.
+  I'm a data scientist and engineer trained at Michigan State University, and I care most about
+  using statistics and machine learning on hard public policy and public health problems. As an
+  intern, I built ETL pipelines (extract, transform, load) for Medicaid claims at Delta Dental,
+  then machine learning and data services at Tesla, along with the orchestrators that run them.
 
-  I am currently a Researcher with the [JimLab led by Dr. Jim Anthony](https://epibio.msu.edu/research/jimlab/index.html) at the
-  Department of Epidemiology and Biostatistics at the MSU College of Human Medicine. I will be starting an internship with the
-  Passive Safety Team in the Fremont Crash Lab at Tesla, Inc. in May 2026.
+  I build machine learning projects from start to finish in Python and R, and I use Git, SQL and
+  NoSQL databases to keep the code and data in order. I'm looking for a role where I can use data
+  engineering and predictive modeling to help a business make decisions and do some good for
+  people too.
 
-what_i_bring_intro: >
-  I build end-to-end data solutions, from engineering reliable pipelines to communicating
-  findings that drive decisions. My work spans statistical modeling, machine learning, and
-  policy analysis, and I bring deep fluency across the full data lifecycle. I am an ardent
-  believer in communicable data science: storytelling is the most important part of the
-  lifecycle (even the actual model), and I am committed to making my work accessible and 
-  actionable for all audiences.
+  I currently do research at Michigan State with the
+  [JimLab](https://epibio.msu.edu/research/jimlab/index.html) led by [Dr. Jim Anthony](https://en.wikipedia.org/wiki/James_C._Anthony) in epidemiology, the
+  [Institute for Public Policy and Social Research](https://ippsr.msu.edu/) with [Dr. Matt Grossmann](https://www.mattg.org/), and the
+  [Experiential Learning and Fieldwork Lab](https://www.anabracic.com/elf.html) led by [Dr. Ana Bracic](https://www.anabracic.com/).
 
-what_i_bring:
-- "Python"
-- "R"
-- "SQL"
-- "C++"
-- "Shell Scripting"
-- "ETL/ELT Pipelines"
-- "Orchestration"
-- "AWS (S3/Athena/SageMaker AI)"
-- "Docker/Kubernetes"
-- "REST APIs & Microservices"
-- "Machine and Deep Learning"
-- "Transformers"
-- "Computer Vision"
-- "Bayesian Statistical Modeling"
-- "Time Series Analysis"
-- "Tableau"
-- "Power BI"
-- "Plotly Dash"
-- "Git/GitHub"
-- "CI/CD"
-- "Natural Language Processing"
-- "Experiment Design"
-- "Data Storytelling and Communication"
-- "Project/Product Management"
+what_i_do:
+  - title: "Build data pipelines"
+    text: "I set up pipelines that collect, clean, and store data. I try to keep these pipelines seamless, cadent, and current as much as I can, with as little need for human intervention as possible."
+  - title: "Answer policy and health questions"
+    text: "I believe in data science that can create impact. I work a lot with surveys and public records to find out who a problem affects and whether both the problem and the human response to it are evolving."
+  - title: "Build and test models"
+    text: "I test machine learning models against simpler methods. The complex and flexible models are fancier, but you can rely on me to tell you when the simpler models do the job just fine at a smaller cost to you, in both accuracy and compute."
+  - title: "Explain the results"
+    text: "The most important part of data science isn't the model, but the story. I make simple, efficient, and accessible dashboards and charts, and communicate to stakeholders what the results mean for them, without the jargon."
 
-news:
-  - date: "Aug 2026"
-    text: "Concluded internship at Tesla; returning for senior year at Michigan State."
-  - date: "Jul 2026"
-    text: "Awarded the 2026 University Undergraduate Research and Arts Forum Grand Prize for Social Science, Arts, and Humanities."
-  - date: "Apr 2026"
-    text: "Awarded the inaugural CMSE Academic Achievement Award for outstanding academic achievement and contributions to the department."
-  - date: "Apr 2026"
-    text: "Won a first-place award for my poster presentation on the policy and political impact of demographic diversity in U.S. state legislatures at the 2026 MSU Undergraduate Research and Arts Forum."
-  - date: "Mar 2026"
-    text: "Incoming Data Engineering Intern at Tesla, starting May 2026."
-
+# Short bubbles under What I Do, ideas and not tools
+focus_areas:
+  - "Data engineering"
+  - "Data science"
+  - "Machine learning"
+  - "Data pipelines"
+  - "Applied statistics"
+  - "Survey research"
+  - "Model evaluation"
+  - "Forecasting"
+  - "Network analysis"
+  - "Data storytelling"
 
 journey:
-  - period: "August 2023 - May 2027"
-    role: "B.S. Data Science"
-    organization: "Michigan State University"
-    logo: "img/msu.png"
-    status: "current"
+  - period: "May - Aug 2026"
+    role: "Data Engineering Intern"
+    organization: "Tesla, Inc. (Passive Safety Team, Crash Lab)"
+    logo: "img/tsla.png"
     description: >
-      Pursuing a Bachelor of Science in Data Science in the Honors College.
-      Focused on incorporating rigorous statistical methods and computational tools to address
-      real-world problems in public health and policy to maximize social impact.
-      Student in the Department of Computational Mathematics, Science, and Engineering (CMSE)
-      in the College of Natural Science.
-
-
-  - period: "Jan 2024 - Present"
-    role: "Research Assistant"
-    organization: "JimLab, MSU Dept. of Epidemiology & Biostatistics"
-    logo: "img/msu.png"
-    status: "current"
-    description: >
-      Developing Bayesian hierarchical models to study drug purchase
-      opportunities and drug use incidence under Dr. Jim Anthony.
-
-  - period: "Aug 2024 - Present"
-    role: "Supervisor & Learning Assistant"
-    organization: "Michigan State University"
-    logo: "img/msu.png"
-    status: "current"
-    description: >
-      Supervising a team of tutors at the Mathematics Learning Center
-      and serving as a learning assistant for multiple courses across departments.
-      Courses include: Introduction to Data Science and R,
-      College Algebra, Quantitative Literacy, Asian Politics,
-      and Data Analysis and Visualization for Politics.
+      Built two services for the team that runs crash tests. One keeps more than 800
+      safety test records up to date in a database. The other labels crash test
+      photos and saved an average of 30 minutes per test in trials.
 
   - period: "Jun - Nov 2025"
     role: "Data Science Intern"
     organization: "Delta Dental of Michigan"
     logo: "img/ddmi.png"
     description: >
-      Engineered ETL pipelines for Medicaid claims data and built 
-      patient treatment progression pipelines. Conducted MCMC and cohort analysis
-      to inform business decisions and identify opportunities for improved care delivery.
-      Predicted provider churn using XGBoost and LightGBM models and communicated
-      findings via weekly standups.
+      Built a pipeline for five years of Medicaid claims, covering more than 500,000
+      patient records. Trained models to flag dental providers likely to leave the
+      network, and forecast how patients move through treatment.
 
-  - period: "May 2026"
-    role: "Data Engineering Intern"
-    organization: "Tesla, Inc. (Passive Safety Team, Crash Lab)"
-    logo: "img/tsla.png"
+  - period: "Aug 2024 - Present"
+    role: "Undergraduate Learning Assistant"
+    organization: "Michigan State University"
+    logo: "img/msu.png"
+    status: "current"
     description: >
-      Built and owned two end-to-end microservices in a 13-week internship at
-      the Fremont Crash Lab that resolved two distinct productivity blockers in
-      the data logging and report-writing processes for crash testing.
+      I helped teach courses in data science, statistics, mathematics at the college
+      algebra and quantitative literacy levels, data visualization, and political
+      science. I was also a supervisor at the University Mathematics Learning Center
+      in Spring 2026.
+
+  - period: "Aug 2023 - Present"
+    role: "Research Assistant"
+    logo: "img/msu.png"
+    organizations:
+      - name: "Institute for Public Policy and Social Research"
+        url: "https://ippsr.msu.edu/"
+      - name: "JimLab"
+        url: "https://epibio.msu.edu/research/jimlab/index.html"
+      - name: "Experiential Learning and Fieldwork Lab"
+        url: "https://www.anabracic.com/elf.html"
+    status: "current"
+    description: >
+      I have studied U.S. legislatures and democracy with
+      [Dr. Matt Grossmann](https://www.mattg.org/) since August 2023 and drug use with
+      [Dr. Jim Anthony](https://en.wikipedia.org/wiki/James_C._Anthony) since
+      January 2024 (publication in progress). Since February 2026, I have also worked
+      on survey research led by [Dr. Ana Bracic](https://www.anabracic.com/).
+
+  - period: "August 2023 - May 2027"
+    role: "B.S. Data Science"
+    organization: "Michigan State University"
+    logo: "img/msu.png"
+    status: "current"
+    description: >
+      I am pursuing a Bachelor of Science in Data Science in the
+      [Department of Computational Mathematics, Science, and Engineering](https://cmse.msu.edu)
+      at the [College of Natural Science](https://natsci.msu.edu). I am also affiliated
+      with the [MSU Honors College](https://honorscollege.msu.edu).
 
 # ── Off the Record ───────────────────────────────────────────
 # Spotify playlist ID (from open.spotify.com/playlist/{ID})
@@ -181,16 +163,16 @@ involvement:
   - name: "SpartaHack"
     role: "Director"
     logo: "img/sh11logo.png"
-    url: "https://spartahack.com"
+    url: "https://www.spartahack.com/team"
     description: "After serving as the Logistics Lead for a year, where we reduced operational costs by 40% while improving service quality, I now lead MSU's annual hackathon and one of Michigan's largest student-run hackathons."
   - name: "International Students Association"
     role: "President"
     logo: "img/isalogotransparent.png"
-    url: "https://www.instagram.com/msu_isa"
+    url: "https://www.msuisa.org/team"
     description: "I have served as an Events and Outreach Director, Vice President, and now President of MSU's hub for international students, and its launchpad for advocacy, cultural exchange, community engagement, and support. In my roles, I have worked with university leadership, advocacy organizations, and student governance bodies, while expanding ISA's coalition of affiliates, to advocate for the needs of international students and foster a welcoming campus environment."
   - name: "MSU AI Club"
     role: "Workshop Director"
-    logo: "img/aiclub.png"
+    logo: "img/aiclub.jpeg"
     url: "https://msuaiclub.com"
     description: "I serve as the pedagogical lead and chief curator for workshop programming at MSU's largest tech organization, focusing on nurturing sustainable use of AI tools with a strong foundation on theoretical concepts."
   - name: "MSU Residential & Hospitality Services"
@@ -201,15 +183,21 @@ involvement:
   - name: "MSU Undergraduate Research Office"
     role: "Research Ambassador"
     logo: "img/urca.jpg"
-    url: "https://urca.msu.edu/people/monislow@msu.edu"
+    url: "https://urca.msu.edu/about-us/ambassadors/monis-lowell"
     description: "I promote undergraduate research engagement at MSU, assisting students in finding and thriving in research opportunities, while supporting office programming."
+
+# Set to "cv.pdf" to publish the CV and show its button
+# Remove cv.pdf from .gitignore at the same time
+cv_file: ""
 
 # Contact
 email: "monislow@msu.edu"
 
-# ── Contact form — GitHub Actions dispatch ───────────────────
-dispatch_token: ""
-form_endpoint: "https://api.github.com/repos/lowell-monis/lowell-monis.github.io/dispatches"
+# ── Contact form ─────────────────────────────────────────────
+# Paste the address of the deployed relay from contact-worker/ here
+# Never put a token in this file
+# While this is empty the form opens an email draft
+form_endpoint: "https://portfolio-contact.monislow.workers.dev/"
 linkedin: "https://www.linkedin.com/in/lowell-monis"
 github: "https://github.com/lowell-monis"
 instagram: "https://instagram.com/lowell.monis"

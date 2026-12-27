@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="section">
+  <div class="section-inner page">
+    <h1 class="section-title">{{ item.title }}</h1>
+    <p class="page-lead">{{ item.short_summary }}</p>
+    <div class="project-links">
+      {% for label, icon, url in [("Repo", "fab fa-github", item.repo_url), ("Dashboard", "fas fa-chart-bar", item.dashboard_url), ("Notebook", "fas fa-book-open", item.notebook_url), ("Report", "fas fa-file-alt", item.report_url)] if url %}
+      <a href="{{ url }}" class="btn {{ 'btn-solid' if loop.first else 'btn-ghost' }} btn-sm" target="_blank" rel="noopener"><i class="{{ icon }}" aria-hidden="true"></i> {{ label }}</a>
+      {% endfor %}
+    </div>
+    {% if item.image_path and item.image_type == "banner" %}
+    <img class="page-image" src="{{ item.image_path }}" alt="Preview of {{ item.title }}" />
+    {% endif %}
+    {% for heading, text in [("Problem", item.problem_statement), ("Approach", item.approach), ("Results", item.results_impact)] if text %}
+    <h2>{{ heading }}</h2>
+    <p>{{ text }}</p>
+    {% endfor %}
+    <h2>Tools</h2>
+    <div class="tech-stack">
+      {% for tech in item.tech_stack or [] %}<span class="tech-tag">{{ tech }}</span>{% endfor %}
+    </div>
+    {% if item.image_credit %}<p class="image-credit"><a href="{{ item.image_credit_url }}" target="_blank" rel="noopener">{{ item.image_credit }}</a></p>{% endif %}
+    <h2>More projects</h2>
+    <ul>{% for other in projects if other.id != item.id %}<li><a href="project-{{ other.id }}.html">{{ other.title }}</a></li>{% endfor %}</ul>
+  </div>
+</article>
+{% endblock %}

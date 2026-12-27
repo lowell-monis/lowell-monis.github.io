@@ -1,0 +1,26 @@
+# To add another entry, copy this file and list it in portfolio_config.yaml
+
+title: "The Chance to Buy an Illegal Drug"
+year: "2026"
+lab: "JimLab"
+lab_url: "https://epibio.msu.edu/research/jimlab/index.html"
+mentor: "Dr. Jim Anthony"
+mentor_url: "https://en.wikipedia.org/wiki/James_C._Anthony"
+status: "Presented"
+
+hook: "Some racial and ethnic groups in the United States are more likely than others to be approached by someone selling drugs."
+
+finding: >
+  The chance to buy an illegal drug differs significantly between racial and
+  ethnic groups in the United States. I had expected little difference.
+
+more: >
+  The data come from yearly interviews with more than 65,000 U.S. residents aged
+  12 and older, from 2002 to 2024. For each year, I estimated the share of people
+  approached by someone selling drugs in the past 30 days. Each year's estimate
+  became the starting point for the next. Some groups, such as Asian Americans,
+  stayed fairly stable over time, while others had more uneven declines.
+
+links:
+  - label: "Poster"
+    url: "https://symposium.foragerone.com/drs2026/presentations/76884"

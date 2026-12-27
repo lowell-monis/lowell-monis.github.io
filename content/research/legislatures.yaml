@@ -1,0 +1,28 @@
+# To add another entry, copy this file and list it in portfolio_config.yaml
+
+title: "Policy and Political Impact of Demographic Diversity in U.S. Legislatures"
+year: "2026"
+lab: "Institute for Public Policy and Social Research"
+lab_url: "https://ippsr.msu.edu/"
+mentor: "Dr. Matt Grossmann"
+mentor_url: "https://www.mattg.org/"
+status: "Presented"
+
+hook: "Women hold far more U.S. House seats than in 1973, but women of color still led none of the standing committees in 2023."
+
+finding: >
+  Women went from 3.6% of the U.S. House in 1973 to 29.2% in 2023, but how many
+  led committees depended on which party held the majority. In 2023, women of
+  color were 10.9% of members and led none of the standing committees.
+
+more: >
+  I used records of 11,606 House terms from 1973 to 2023 to compare who gets
+  elected with who gets power. Being in the majority party predicted how
+  effective a member was far more than gender or race did. In a separate look at
+  the states, those with higher democracy scores had slightly more women in
+  their legislatures a year later. The effect could also run the other way, so
+  this does not prove one causes the other.
+
+links:
+  - label: "MSU article"
+    url: "https://polisci.msu.edu/news-events/news/monisuuraf071526.html"
