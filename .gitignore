@@ -27,13 +27,3 @@ __pycache__/
 
 # Built site — deployed by GitHub Actions, not committed
 docs/
-
-# The resume stays private and the CV does until it is ready
-resume.pdf
-cv.pdf
-
-# Personal to-do list
-TODO.md
-
-# Private drafts and demos
-previews/

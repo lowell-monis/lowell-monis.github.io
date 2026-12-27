@@ -17,19 +17,9 @@
       <p class="hero-tagline">{{ student.tagline }}</p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-solid">View Projects</a>
-        {% if cv_url %}
-        <a href="{{ cv_url }}" class="btn btn-ghost" target="_blank" rel="noopener">
-          <i class="fas fa-file-alt"></i> CV
-        </a>
-        {% endif %}
         {% if student.github %}
         <a href="{{ student.github }}" class="btn btn-ghost" target="_blank" rel="noopener">
           <i class="fab fa-github"></i> GitHub
-        </a>
-        {% endif %}
-        {% if student.linkedin %}
-        <a href="{{ student.linkedin }}" class="btn btn-ghost" target="_blank" rel="noopener">
-          <i class="fab fa-linkedin"></i> LinkedIn
         </a>
         {% endif %}
       </div>
@@ -42,39 +32,75 @@
   </div>
 </div>
 
-{# ── What I Do ─────────────────────────────────────────────── #}
-{% if student.what_i_do %}
+{# ── What I Bring ──────────────────────────────────────────── #}
+{% if student.what_i_bring %}
 <section id="skills" class="section">
   <div class="section-inner">
     <div class="section-header">
-      <div>
-        <p class="section-label">The Toolkit</p>
-        <h2 class="section-title">What I Do</h2>
-      </div>
+      <span class="section-label">What I Bring</span>
     </div>
+    {% if student.what_i_bring_intro %}
+    <p class="skills-intro">{{ student.what_i_bring_intro }}</p>
+    {% endif %}
     <div class="skills-grid">
-      {% for skill in student.what_i_do %}
-      <div>
-        <h3 class="project-title">{{ skill.title }}</h3>
-        <p class="project-summary">{{ skill.text }}</p>
-      </div>
+      {% for skill in student.what_i_bring %}
+      <span class="skill-pill">{{ skill }}</span>
       {% endfor %}
     </div>
-    {% if student.focus_areas %}
-    <ul class="focus-areas" aria-label="Areas I work in">
-      {% for area in student.focus_areas %}<li>{{ area }}</li>{% endfor %}
-    </ul>
-    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{# ── News & Updates ────────────────────────────────────────── #}
+{% if student.news %}
+<section id="news" class="section section-alt">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">News &amp; Updates</span>
+    </div>
+    <div class="news-grid">
+      <div class="news-col">
+        <div class="news-frame">
+          <div class="news-items">
+            {% for item in student.news %}
+            <div class="news-item">
+              <span class="news-date">{{ item.date }}</span>
+              <p class="news-text">{{ item.text }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="news-linkedin">
+        <div class="linkedin-card">
+          <div class="linkedin-card-header">
+            <i class="fab fa-linkedin"></i>
+            <span>LinkedIn Activity</span>
+          </div>
+          <div class="linkedin-embed">
+            <iframe
+              src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7447675029158318081?collapsed=1"
+              height="300" width="100%" frameborder="0" allowfullscreen=""
+              title="Embedded post"></iframe>
+          </div>
+          {% if student.linkedin %}
+          <a href="{{ student.linkedin }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+            <i class="fab fa-linkedin"></i> Follow on LinkedIn
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 {% endif %}
 
 {# ── Career Journey ────────────────────────────────────────── #}
 {% if student.journey %}
-<section id="journey" class="section section-alt">
+<section id="journey" class="section">
   <div class="section-inner">
     <div class="section-header">
-      <h2 class="section-title">My Journey</h2>
+      <span class="section-label">My Journey</span>
     </div>
     <div class="branch-timeline">
       {% for item in student.journey %}
@@ -87,13 +113,11 @@
           {% if item.status == "incoming" %}<span class="branch-badge badge-incoming">Incoming</span>{% endif %}
         </div>
         <p class="branch-role">{{ item.role }}</p>
-        {% for org in item.organizations or [{"name": item.organization}] %}
         <div class="branch-org-row">
-          {% if item.logo %}<img class="branch-org-logo" src="{{ item.logo }}" alt="" />{% endif %}
-          <span class="branch-org">{% if org.url %}<a href="{{ org.url }}" target="_blank" rel="noopener">{{ org.name }}</a>{% else %}{{ org.name }}{% endif %}</span>
+          {% if item.logo %}<img class="branch-org-logo" src="{{ item.logo }}" alt="{{ item.organization }}" />{% endif %}
+          <span class="branch-org">{{ item.organization }}</span>
         </div>
-        {% endfor %}
-        {% if item.description %}<div class="branch-desc">{{ item.description | safe }}</div>{% endif %}
+        {% if item.description %}<p class="branch-desc">{{ item.description }}</p>{% endif %}
       </div>
       {% endfor %}
     </div>
@@ -102,151 +126,76 @@
 {% endif %}
 
 {# ── Projects ──────────────────────────────────────────────── #}
-<section id="projects" class="section">
+<section id="projects" class="section section-alt">
   <div class="section-inner">
     <div class="section-header">
-      <div>
-        <p class="section-label">My Sandbox</p>
-        <h2 class="section-title">Projects</h2>
-      </div>
-      <div class="arrows" hidden>
-        <span class="page-count"></span>
-        <button type="button" class="arrow-prev" aria-label="Previous project">&larr;</button>
-        <button type="button" class="arrow-next" aria-label="Next project">&rarr;</button>
-      </div>
+      <span class="section-label">My Sandbox: Selected Work</span>
     </div>
-    <div class="slider" role="group" aria-label="Projects">
+    <div class="project-grid">
       {% for project in projects %}
-      <a class="work-card" href="project-{{ project.id }}.html">
-        <div class="work-cover{% if project.image_type != 'banner' %} is-icon{% endif %}">
-          {% if project.image_path %}
-          <img src="{{ project.image_path }}" alt="" loading="lazy" />
-          {% else %}
-          <i class="fas fa-comments cover-icon" aria-hidden="true"></i>
+      {% set img_type = project.image_type if project.image_type else "icon" %}
+      <article class="project-card{% if img_type == 'banner' %} has-banner{% endif %}">
+        {% if project.image_path %}
+        <div class="project-thumb-wrap">
+          <img class="project-thumb" src="{{ project.image_path }}" alt="{{ project.title }}" />
+        </div>
+        {% endif %}
+        <div class="project-card-meta">
+          <span class="project-index">{{ "%02d" % loop.index }}</span>
+        </div>
+        <h3 class="project-title">{{ project.title }}</h3>
+        <p class="project-summary">{{ project.short_summary }}</p>
+        <div class="tech-stack">
+          {% for tech in project.tech_stack %}<span class="tech-tag">{{ tech }}</span>{% endfor %}
+        </div>
+        {% if project.problem_statement or project.approach or project.results_impact %}
+        <details class="project-details">
+          <summary>More details</summary>
+          {% if project.problem_statement %}
+          <div class="detail-block"><h4>Problem</h4><p>{{ project.problem_statement }}</p></div>
+          {% endif %}
+          {% if project.approach %}
+          <div class="detail-block"><h4>Approach</h4><p>{{ project.approach }}</p></div>
+          {% endif %}
+          {% if project.results_impact %}
+          <div class="detail-block"><h4>Results &amp; Impact</h4><p>{{ project.results_impact }}</p></div>
+          {% endif %}
+        </details>
+        {% endif %}
+        <div class="project-links">
+          {% if project.repo_url %}
+          <a href="{{ project.repo_url }}" class="btn btn-solid btn-sm" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i> Repo
+          </a>
+          {% endif %}
+          {% if project.dashboard_url %}
+          <a href="{{ project.dashboard_url }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+            <i class="fas fa-chart-bar"></i> Dashboard
+          </a>
+          {% endif %}
+          {% if project.notebook_url %}
+          <a href="{{ project.notebook_url }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+            <i class="fas fa-book-open"></i> Notebook
+          </a>
+          {% endif %}
+          {% if project.report_url %}
+          <a href="{{ project.report_url }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+            <i class="fas fa-file-alt"></i> Report
+          </a>
           {% endif %}
         </div>
-        <div class="work-body">
-          <p class="work-meta">{{ project.tech_stack[:3] | join(" / ") }}</p>
-          <h3 class="work-title">{{ project.title }}</h3>
-          <p class="work-text">{{ project.hook or project.short_summary }}</p>
-          <span class="work-more">View details &rarr;</span>
-        </div>
-      </a>
+      </article>
       {% endfor %}
     </div>
   </div>
 </section>
-
-{# ── Research ──────────────────────────────────────────────── #}
-{% if research %}
-<section id="research" class="section section-alt">
-  <div class="section-inner">
-    <div class="section-header">
-      <div>
-        <p class="section-label">Down the Rabbit Hole</p>
-        <h2 class="section-title">Research</h2>
-      </div>
-      <div class="arrows" hidden>
-        <span class="page-count"></span>
-        <button type="button" class="arrow-prev" aria-label="Previous study">&larr;</button>
-        <button type="button" class="arrow-next" aria-label="Next study">&rarr;</button>
-      </div>
-    </div>
-    <div class="slider" role="group" aria-label="Research">
-      {% for study in research %}
-      <a class="work-card" href="research-{{ study.id }}.html">
-        <div class="work-body">
-          <p class="work-meta">{{ study.status }} &middot; {{ study.year }}</p>
-          <h3 class="work-title">{{ study.title }}</h3>
-          <p class="work-text">{{ study.hook }}</p>
-          <p class="work-lab">{{ study.lab }}</p>
-          <span class="work-more">Read more &rarr;</span>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{# ── Awards ────────────────────────────────────────────────── #}
-{% if awards %}
-<section id="awards" class="section">
-  <div class="section-inner">
-    <div class="section-header">
-      <div>
-        <p class="section-label">The Trophy Shelf</p>
-        <h2 class="section-title">Awards</h2>
-      </div>
-      <div class="arrows" hidden>
-        <span class="page-count"></span>
-        <button type="button" class="arrow-prev" aria-label="Previous awards">&larr;</button>
-        <button type="button" class="arrow-next" aria-label="Next awards">&rarr;</button>
-      </div>
-    </div>
-    <div class="award-list" id="award-list">
-      {% for award in awards %}
-      <div class="award">
-        <span class="award-year">{{ award.year }}</span>
-        <div>
-          <p class="award-title">{{ award.title }}</p>
-          <p class="award-from">{{ award.from }}</p>
-        </div>
-        {% if award.research %}
-        <a class="award-link" href="research-{{ award.research }}.html" aria-label="See the research behind {{ award.title }}">Research &rarr;</a>
-        {% elif award.link %}
-        <a class="award-link" href="{{ award.link }}" target="_blank" rel="noopener" aria-label="See the project behind {{ award.title }}">Project &rarr;</a>
-        {% endif %}
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{# ── Templates ─────────────────────────────────────────────── #}
-{% if templates %}
-<section id="templates" class="section section-alt">
-  <div class="section-inner">
-    <div class="section-header">
-      <div>
-        <p class="section-label">Help Yourself</p>
-        <h2 class="section-title">Templates</h2>
-      </div>
-      <div class="arrows" hidden>
-        <span class="page-count"></span>
-        <button type="button" class="arrow-prev" aria-label="Previous template">&larr;</button>
-        <button type="button" class="arrow-next" aria-label="Next template">&rarr;</button>
-      </div>
-    </div>
-    <div class="slider" role="group" aria-label="Templates">
-      {% for item in templates %}
-      <div class="work-card">
-        <div class="work-body">
-          <p class="work-meta">{{ item.meta }}</p>
-          <h3 class="work-title">{{ item.title }}</h3>
-          <p class="work-text">{{ item.text }}</p>
-          {% if item.credit %}<p class="work-lab"><a href="{{ item.credit_url }}" target="_blank" rel="noopener">{{ item.credit }}</a></p>{% endif %}
-          <div class="project-links">
-            <a href="{{ item.use_url }}" class="btn btn-solid btn-sm" target="_blank" rel="noopener">Use this template</a>
-            <a href="{{ item.repo_url }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Repo</a>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
 
 {# ── About ─────────────────────────────────────────────────── #}
 <section id="about" class="section">
   <div class="section-inner">
-    <div class="section-header">
-      <h2 class="section-title">About</h2>
-    </div>
     <div class="about-grid">
       <div class="about-sidebar">
+        <span class="section-label">About</span>
         {% set about_photo = student.about_photos[0] if student.about_photos else (student.about_photo or student.headshot) %}
         {% if about_photo %}
         <div class="photo-wrap about-photo-wrap"
@@ -264,7 +213,7 @@
 <section id="side-b" class="section section-alt">
   <div class="section-inner">
     <div class="section-header">
-      <h2 class="section-title">Off the Record</h2>
+      <span class="section-label">Off the Record</span>
     </div>
 
     {# Top row: vinyl player + spotify #}
@@ -404,14 +353,12 @@
 <section id="contact" class="section">
   <div class="section-inner">
     <div class="section-header">
-      <div>
-        <p class="section-label">Hiring for 2027?</p>
-        <h2 class="section-title">Get in Touch</h2>
-      </div>
+      <span class="section-label">Get in Touch</span>
     </div>
     <form class="contact-form" id="contact-form"
           data-email="{{ student.email }}"
-          data-endpoint="{{ student.form_endpoint or '' }}"
+          data-endpoint="{{ student.form_endpoint or 'contact.php' }}"
+          {% if student.dispatch_token %}data-token="{{ student.dispatch_token }}"{% endif %}
           novalidate>
       <div class="form-row">
         <div class="form-group">
@@ -430,7 +377,7 @@
       <div>
         <button type="submit" class="btn btn-solid">Send Message</button>
       </div>
-      <p class="form-status" id="form-status" role="status"></p>
+      <p class="form-status" id="form-status"></p>
     </form>
   </div>
 </section>

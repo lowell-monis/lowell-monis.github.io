@@ -36,7 +36,7 @@ def main():
     msg = email.mime.text.MIMEText(
         f"From: {name} <{sender}>\n\n{message}", "plain", "utf-8"
     )
-    msg["Subject"]  = f"Portfolio contact from {name}"
+    msg["Subject"]  = f"You have a message from {name} via your website"
     msg["From"]     = smtp_user
     msg["To"]       = to_email
     msg["Reply-To"] = email.utils.formataddr((name, sender))

@@ -1,16 +1,9 @@
 student_file: content/my_profile.yaml
 
 projects:
-  - content/projects/chorusrank.yaml
-  - content/projects/bluesky_sentiment.yaml
   - content/projects/aws.yaml
   - content/projects/dynamics.yaml
   - content/projects/tiktok.yaml
-
-research:
-  - content/research/legislatures.yaml
-  - content/research/chance_to_buy.yaml
-  - content/research/national_identity.yaml
 
 theme: editorial-dark
 
