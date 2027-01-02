@@ -26,32 +26,38 @@ function initParticles(color) {
 }
 
 /* ── Theme toggle ────────────────────────────────────────── */
+/* The button steps through system, light and dark. System follows the device. */
 (function () {
   var DARK  = "editorial-dark";
   var LIGHT = "editorial-light";
-  var KEY   = "pf-theme";
+  var KEY   = "pf-mode";
+  var MODES = ["system", "light", "dark"];
 
-  var html  = document.documentElement;
-  var btn   = document.getElementById("theme-toggle");
-  var label = document.getElementById("toggle-label");
+  var html   = document.documentElement;
+  var btn    = document.getElementById("theme-toggle");
+  var label  = document.getElementById("toggle-label");
+  var device = window.matchMedia("(prefers-color-scheme: dark)");
+  var mode   = html.getAttribute("data-mode");
+  var drawn  = null;
+  if (MODES.indexOf(mode) < 0) mode = "system";
 
-  function applyTheme(theme) {
-    html.setAttribute("data-theme", theme);
-    if (label) label.textContent = theme === DARK ? "Light" : "Dark";
-    try { localStorage.setItem(KEY, theme); } catch(e) {}
-    initParticles(theme === DARK ? "#ffffff" : "#000000");
+  function apply() {
+    var dark = mode === "dark" || (mode === "system" && device.matches);
+    var next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+    html.setAttribute("data-mode", mode);
+    html.setAttribute("data-theme", dark ? DARK : LIGHT);
+    if (label) label.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+    if (btn) btn.setAttribute("aria-label", "Color mode: " + mode + ". Switch to " + next + ".");
+    if (drawn !== dark) { drawn = dark; initParticles(dark ? "#eae4da" : "#161513"); }
   }
 
-  function toggle() {
-    applyTheme(html.getAttribute("data-theme") === DARK ? LIGHT : DARK);
-  }
-
-  var saved;
-  try { saved = localStorage.getItem(KEY); } catch(e) {}
-  if (saved !== DARK && saved !== LIGHT) saved = null;
-  applyTheme(saved || html.getAttribute("data-theme") || DARK);
-
-  if (btn) btn.addEventListener("click", toggle);
+  if (btn) btn.addEventListener("click", function () {
+    mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+    try { localStorage.setItem(KEY, mode); } catch(e) {}
+    apply();
+  });
+  device.addEventListener("change", apply);
+  apply();
 })();
 
 /* ── Wordmark scroll reveal ──────────────────────────────── */
